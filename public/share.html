@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แชร์จาก Private Cloud</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="centered-page">
+    <section id="share-card" class="share-card" aria-labelledby="share-page-title">
+      <div class="auth-brand">
+        <div class="auth-brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="share-page-title" class="auth-title">Private Cloud</h1>
+          <p id="share-page-subtitle" class="auth-subtitle">ลิงก์แชร์ข้อมูล</p>
+        </div>
+      </div>
+
+      <div id="share-loading" class="state-box">
+        <p class="state-desc">กำลังตรวจสอบข้อมูลลิงก์...</p>
+      </div>
+
+      <div id="share-error-state" class="hidden">
+        <div id="share-error-message" class="alert alert-error" role="alert"></div>
+      </div>
+
+      <div id="share-content" class="hidden">
+        <div class="share-file-header">
+          <div id="share-file-icon" class="share-file-icon" aria-hidden="true"></div>
+          <div class="flex-1-min">
+            <h2 id="share-file-name" class="share-file-name"></h2>
+            <p id="share-file-meta" class="share-file-meta tabular-nums"></p>
+            <p id="share-file-expiry" class="share-file-meta hidden tabular-nums"></p>
+          </div>
+        </div>
+
+        <form id="share-password-form" class="hidden" novalidate>
+          <div id="share-verify-error" class="alert alert-error hidden" role="alert"></div>
+          <div class="form-group">
+            <label class="form-label" for="share-password-input">รหัสผ่านสำหรับเปิดดูและดาวน์โหลด</label>
+            <input
+              id="share-password-input"
+              type="password"
+              class="input"
+              placeholder="กรอกรหัสผ่าน"
+              autocomplete="off"
+              required
+            >
+          </div>
+          <button id="share-verify-btn" type="submit" class="btn btn-primary btn-block">
+            ยืนยันรหัสผ่าน
+          </button>
+        </form>
+
+        <div id="share-note-viewer" class="hidden">
+          <pre id="share-note-content" class="share-note-box"></pre>
+          <div class="share-note-actions">
+            <button id="share-note-copy-btn" type="button" class="btn btn-primary">
+              คัดลอกข้อความ
+            </button>
+            <a id="share-note-download-btn" href="#" class="btn">
+              ดาวน์โหลด .txt
+            </a>
+          </div>
+        </div>
+
+        <div id="share-download-box" class="hidden">
+          <a id="share-download-btn" href="#" class="btn btn-primary btn-block">
+            ดาวน์โหลดไฟล์
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/share.js"></script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Cloud</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="auth-brand-mark brand-mark-sm" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+          </span>
+          <span>Private Cloud</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="ปิดเมนู">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="folder">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+          <span>ไฟล์ของฉัน</span>
+        </button>
+        <button type="button" class="nav-item" data-view="notes">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"></path><path d="M15 3v6h6"></path><path d="M8 13h8"></path><path d="M8 17h6"></path></svg>
+          <span>ข้อความ</span>
+        </button>
+        <button type="button" class="nav-item" data-view="recent">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>ไฟล์ล่าสุด</span>
+        </button>
+        <button type="button" class="nav-item" data-view="shared">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>ไฟล์ที่แชร์</span>
+        </button>
+        <button type="button" class="nav-item" data-view="storage">
+          <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+          <span>ข้อมูลพื้นที่จัดเก็บ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-storage">
+        <div class="storage-mini-title">
+          <span>พื้นที่ดิสก์</span>
+          <span id="sidebar-storage-percent" class="tabular-nums">-</span>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-storage-bar" class="progress-fill"></div>
+        </div>
+        <div id="sidebar-storage-detail" class="form-hint mt-6 tabular-nums">กำลังโหลด...</div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" type="button" class="btn btn-ghost btn-icon mobile-menu-btn" aria-label="เปิดเมนู">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+          </button>
+          <button id="back-parent-btn" type="button" class="btn btn-sm hidden" title="กลับไปยังโฟลเดอร์ก่อนหน้า">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+            <span>ย้อนกลับ</span>
+          </button>
+          <nav id="breadcrumb" class="breadcrumb" aria-label="ตำแหน่งปัจจุบัน"></nav>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="search-input" type="search" class="search-input" placeholder="ค้นหาไฟล์หรือโฟลเดอร์..." aria-label="ค้นหาไฟล์หรือโฟลเดอร์">
+            <button id="search-clear-btn" type="button" class="search-clear-btn hidden" aria-label="ล้างคำค้นหา">×</button>
+          </div>
+          <button id="create-folder-btn" type="button" class="btn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 10v6M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+            <span>สร้างโฟลเดอร์</span>
+          </button>
+          <button id="upload-trigger-btn" type="button" class="btn btn-primary">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>อัปโหลดไฟล์</span>
+          </button>
+          <input id="file-picker-input" type="file" multiple class="hidden">
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="storage-warning-banner" class="alert alert-warning hidden" role="alert"></div>
+
+        <!-- Files & Folders View -->
+        <section id="browser-view">
+          <div id="files-section">
+            <div class="section-header">
+              <div class="section-heading-group">
+                <h1 id="files-section-title" class="section-title">ไฟล์และโฟลเดอร์</h1>
+                <span id="items-count-hint" class="section-count tabular-nums"></span>
+              </div>
+              <div class="toolbar-controls">
+                <button id="select-mode-btn" type="button" class="btn btn-sm" aria-pressed="false" title="เลือกหลายรายการ">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                  <span>เลือก</span>
+                </button>
+                <div class="view-switcher" role="group" aria-label="รูปแบบการแสดงผล">
+                  <button type="button" class="view-switch-btn active" data-view-mode="details" title="รายละเอียด (Details)" aria-label="รายละเอียด">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                  </button>
+                  <button type="button" class="view-switch-btn" data-view-mode="list" title="รายการ (List)" aria-label="รายการ">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="3" y1="5" x2="10" y2="5"></line><line x1="3" y1="12" x2="10" y2="12"></line><line x1="3" y1="19" x2="10" y2="19"></line><line x1="14" y1="5" x2="21" y2="5"></line><line x1="14" y1="12" x2="21" y2="12"></line><line x1="14" y1="19" x2="21" y2="19"></line></svg>
+                  </button>
+                  <button type="button" class="view-switch-btn" data-view-mode="medium" title="ไอคอนขนาดกลาง (Medium Icons)" aria-label="ไอคอนขนาดกลาง">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"></rect><rect x="10" y="3" width="5" height="5" rx="1"></rect><rect x="17" y="3" width="4" height="5" rx="1"></rect><rect x="3" y="10" width="5" height="5" rx="1"></rect><rect x="10" y="10" width="5" height="5" rx="1"></rect><rect x="17" y="10" width="4" height="5" rx="1"></rect><rect x="3" y="17" width="5" height="4" rx="1"></rect><rect x="10" y="17" width="5" height="4" rx="1"></rect></svg>
+                  </button>
+                  <button type="button" class="view-switch-btn" data-view-mode="large" title="ไอคอนขนาดใหญ่ (Large Icons)" aria-label="ไอคอนขนาดใหญ่">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect></svg>
+                  </button>
+                </div>
+                <label class="sr-only" for="sort-select">เรียงลำดับ</label>
+                <select id="sort-select" class="select select-compact">
+                  <option value="created_at:desc">วันที่ล่าสุด</option>
+                  <option value="created_at:asc">วันที่เก่าสุด</option>
+                  <option value="name:asc">ชื่อ (ก-ฮ / A-Z)</option>
+                  <option value="name:desc">ชื่อ (ฮ-ก / Z-A)</option>
+                  <option value="size:desc">ขนาดใหญ่ไปเล็ก</option>
+                  <option value="size:asc">ขนาดเล็กไปใหญ่</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="compact-dropzone" type="button" class="compact-dropzone hidden">
+              <span class="compact-dropzone-main">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span id="compact-dropzone-label">ลากไฟล์มาวางที่นี่เพื่ออัปโหลด</span>
+              </span>
+              <span class="compact-dropzone-hint">สูงสุด 1 GB • คลิกเพื่อเลือกไฟล์</span>
+            </button>
+
+            <div id="browser-panel" class="panel">
+              <!-- Skeleton Loading State -->
+              <div id="files-loading" class="skeleton-list hidden" aria-busy="true" aria-label="กำลังโหลดข้อมูล">
+                <div class="skeleton-row"><span class="skeleton-box skeleton-icon"></span><span class="skeleton-box skeleton-name"></span><span class="skeleton-box skeleton-meta"></span></div>
+                <div class="skeleton-row"><span class="skeleton-box skeleton-icon"></span><span class="skeleton-box skeleton-name skeleton-name-short"></span><span class="skeleton-box skeleton-meta"></span></div>
+                <div class="skeleton-row"><span class="skeleton-box skeleton-icon"></span><span class="skeleton-box skeleton-name"></span><span class="skeleton-box skeleton-meta"></span></div>
+                <div class="skeleton-row"><span class="skeleton-box skeleton-icon"></span><span class="skeleton-box skeleton-name skeleton-name-med"></span><span class="skeleton-box skeleton-meta"></span></div>
+                <div class="skeleton-row"><span class="skeleton-box skeleton-icon"></span><span class="skeleton-box skeleton-name skeleton-name-short"></span><span class="skeleton-box skeleton-meta"></span></div>
+              </div>
+
+              <div id="files-error" class="state-box hidden">
+                <p id="files-error-text" class="state-title text-error"></p>
+                <button id="files-retry-btn" type="button" class="btn btn-sm">ลองใหม่</button>
+              </div>
+
+              <div id="files-empty" class="state-box hidden">
+                <svg class="icon icon-xl text-muted" viewBox="0 0 24 24">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <p id="files-empty-title" class="state-title">ยังไม่มีไฟล์หรือโฟลเดอร์ในตำแหน่งนี้</p>
+                <p id="files-empty-desc" class="state-desc">ลากไฟล์จากเครื่องมาปล่อยตรงไหนของหน้าจอก็ได้ หรือกดปุ่มด้านล่างเพื่อเริ่มต้น</p>
+                <div id="files-empty-actions" class="state-actions">
+                  <button id="empty-upload-btn" type="button" class="btn btn-primary">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <span>อัปโหลดไฟล์</span>
+                  </button>
+                  <button id="empty-folder-btn" type="button" class="btn">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 10v6M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+                    <span>สร้างโฟลเดอร์</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="files-table-wrapper" class="table-scroll hidden">
+                <table class="file-table">
+                  <thead>
+                    <tr>
+                      <th class="col-select">
+                        <input id="select-all-checkbox" type="checkbox" class="item-checkbox header-checkbox" aria-label="เลือกทั้งหมด">
+                      </th>
+                      <th>ชื่อ</th>
+                      <th class="hide-mobile">ประเภท</th>
+                      <th>ขนาด</th>
+                      <th class="hide-mobile">วันที่อัปโหลด</th>
+                      <th class="hide-mobile">สถานะ</th>
+                      <th class="text-right">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="files-tbody"></tbody>
+                </table>
+              </div>
+
+              <div id="items-grid-wrapper" class="hidden"></div>
+
+              <div id="pagination-bar" class="pagination hidden">
+                <span id="pagination-info" class="tabular-nums"></span>
+                <div class="pagination-buttons">
+                  <button id="page-prev-btn" type="button" class="btn btn-sm">ก่อนหน้า</button>
+                  <button id="page-next-btn" type="button" class="btn btn-sm">ถัดไป</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notes / Text Clips View -->
+        <section id="notes-view" class="hidden">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h1 id="notes-section-title" class="section-title">ข้อความ</h1>
+              <span id="notes-count-hint" class="section-count tabular-nums"></span>
+            </div>
+            <button id="new-note-modal-btn" type="button" class="btn btn-primary btn-sm">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              <span>เพิ่มข้อความ</span>
+            </button>
+          </div>
+
+          <form id="note-quick-form" class="note-composer" novalidate>
+            <input
+              id="note-quick-title"
+              type="text"
+              class="note-composer-title"
+              placeholder="หัวข้อ (ไม่บังคับ — เว้นว่างดึงจากบรรทัดแรกอัตโนมัติ)"
+              maxlength="200"
+              aria-label="หัวข้อข้อความ"
+            >
+            <textarea
+              id="note-quick-content"
+              class="note-composer-textarea"
+              rows="3"
+              placeholder="พิมพ์หรือวางข้อความ ลิงก์ หรือโค้ดที่นี่... (กด Ctrl+V / Cmd+V ตรงไหนของหน้านี้ก็ได้)"
+              aria-label="เนื้อหาข้อความ"
+            ></textarea>
+            <div class="note-composer-footer">
+              <span id="note-quick-counter" class="form-hint tabular-nums">0 ตัวอักษร • 0 บรรทัด</span>
+              <div class="note-composer-actions">
+                <label class="sr-only" for="note-quick-expiry">วันหมดอายุข้อความ</label>
+                <select id="note-quick-expiry" class="select select-compact">
+                  <option value="none">ไม่หมดอายุ</option>
+                  <option value="1h">หมดอายุ 1 ชั่วโมง</option>
+                  <option value="24h">หมดอายุ 24 ชั่วโมง</option>
+                  <option value="7d">หมดอายุ 7 วัน</option>
+                </select>
+                <button id="note-quick-submit" type="submit" class="btn btn-primary btn-sm">บันทึกข้อความ</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="notes-loading" class="notes-grid hidden" aria-busy="true" aria-label="กำลังโหลดข้อความ">
+            <div class="note-card"><span class="skeleton-box skeleton-name"></span><span class="skeleton-box skeleton-note-body"></span></div>
+            <div class="note-card"><span class="skeleton-box skeleton-name skeleton-name-short"></span><span class="skeleton-box skeleton-note-body"></span></div>
+          </div>
+
+          <div id="notes-error" class="panel state-box hidden">
+            <p id="notes-error-text" class="state-title text-error"></p>
+            <button id="notes-retry-btn" type="button" class="btn btn-sm">ลองใหม่</button>
+          </div>
+
+          <div id="notes-empty" class="panel state-box hidden">
+            <svg class="icon icon-xl text-muted" viewBox="0 0 24 24">
+              <path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"></path>
+              <path d="M15 3v6h6"></path>
+              <path d="M8 13h8"></path>
+              <path d="M8 17h6"></path>
+            </svg>
+            <p id="notes-empty-title" class="state-title">ยังไม่มีข้อความที่เก็บไว้</p>
+            <p id="notes-empty-desc" class="state-desc">พิมพ์หรือวางข้อความในกล่องด้านบน (หรือกด Ctrl+V / Cmd+V ได้ทันที)</p>
+          </div>
+
+          <div id="notes-grid" class="notes-grid hidden"></div>
+
+          <div id="notes-pagination-bar" class="pagination notes-pagination hidden">
+            <span id="notes-pagination-info" class="tabular-nums"></span>
+            <div class="pagination-buttons">
+              <button id="notes-page-prev-btn" type="button" class="btn btn-sm">ก่อนหน้า</button>
+              <button id="notes-page-next-btn" type="button" class="btn btn-sm">ถัดไป</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Storage Info View -->
+        <section id="storage-view" class="hidden">
+          <div class="section-header">
+            <h1 class="section-title">ข้อมูลพื้นที่จัดเก็บ</h1>
+            <button id="refresh-storage-btn" type="button" class="btn btn-sm">รีเฟรช</button>
+          </div>
+          <div id="storage-view-alert" class="alert hidden"></div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">จำนวนไฟล์ทั้งหมด</div>
+              <div id="stat-total-files" class="stat-value tabular-nums">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">ขนาดไฟล์ใน Private Cloud</div>
+              <div id="stat-stored-bytes" class="stat-value tabular-nums">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">พื้นที่ดิสก์ที่ใช้ไป</div>
+              <div id="stat-disk-used" class="stat-value tabular-nums">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">พื้นที่ว่างจริงของดิสก์</div>
+              <div id="stat-disk-free" class="stat-value tabular-nums">-</div>
+            </div>
+          </div>
+          <div class="panel panel-padded">
+            <div class="storage-mini-title storage-detail-header">
+              <span>การใช้งานดิสก์รวม (<span id="stat-disk-total" class="tabular-nums">-</span>)</span>
+              <span id="stat-disk-percent" class="tabular-nums">0%</span>
+            </div>
+            <div class="progress-track progress-track-lg">
+              <div id="stat-disk-bar" class="progress-fill"></div>
+            </div>
+            <p class="form-hint mt-10">ขนาดไฟล์สูงสุดที่รองรับต่อไฟล์: <strong id="stat-max-file-size" class="tabular-nums">1 GB</strong></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-page External File Drop Overlay -->
+  <div id="global-drop-overlay" class="global-drop-overlay hidden" aria-hidden="true">
+    <div class="global-drop-card">
+      <svg class="icon icon-xl" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <div id="global-drop-title" class="global-drop-title">ปล่อยไฟล์เพื่ออัปโหลด</div>
+      <div class="global-drop-sub">สูงสุด 1 GB ต่อไฟล์ • หรือปล่อยตรงบนโฟลเดอร์เพื่ออัปโหลดเข้าโฟลเดอร์นั้น</div>
+    </div>
+  </div>
+
+  <!-- Floating Bulk Action Bar -->
+  <div id="bulk-action-bar" class="bulk-action-bar hidden" role="region" aria-label="จัดการรายการที่เลือก">
+    <span id="bulk-selected-count" class="bulk-count tabular-nums">เลือกแล้ว 0 รายการ</span>
+    <div class="bulk-actions">
+      <button id="bulk-select-all-btn" type="button" class="btn btn-sm">เลือกทั้งหมด</button>
+      <button id="bulk-move-btn" type="button" class="btn btn-sm">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        <span>ย้าย</span>
+      </button>
+      <button id="bulk-delete-btn" type="button" class="btn btn-sm btn-danger">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+        <span>ลบ</span>
+      </button>
+      <button id="bulk-clear-btn" type="button" class="btn btn-sm btn-ghost" aria-label="ยกเลิกการเลือก">ยกเลิก</button>
+    </div>
+  </div>
+
+  <!-- Floating Collapsible Upload Queue Drawer -->
+  <section id="upload-queue-panel" class="upload-drawer hidden" aria-label="รายการอัปโหลด">
+    <div class="upload-drawer-header">
+      <span id="upload-queue-title" class="upload-drawer-title tabular-nums">คิวการอัปโหลด</span>
+      <div class="upload-drawer-controls">
+        <button id="clear-finished-uploads-btn" type="button" class="btn btn-sm btn-ghost">ล้างที่เสร็จ</button>
+        <button id="toggle-upload-drawer-btn" type="button" class="btn btn-ghost btn-icon" aria-label="พับหรือขยายหน้าต่างอัปโหลด" aria-expanded="true">
+          <svg id="toggle-upload-drawer-icon" class="icon icon-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+    <div id="upload-queue-list" class="upload-list"></div>
+  </section>
+
+  <!-- Floating Action / Context Menu -->
+  <div id="action-dropdown" class="dropdown-menu hidden" role="menu"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-dialog" class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close-btn" type="button" class="btn btn-ghost btn-icon" aria-label="ปิดหน้าต่าง">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/upload.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
